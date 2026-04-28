@@ -1,0 +1,806 @@
+/**
+ * Description: Styles Sheet for Project.
+ * Author: Sukhpreet Singh Malhi
+ * Version: 1.0
+ * Last Updated: 2026-03-22
+ */
+
+ *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+ /****************************************************** HEADER */
+#header{
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+
+   padding: 12px 40px;
+   background-color: #ffffff;
+
+   border-bottom: 1px solid #e5e5e5;
+   
+   position: sticky;
+   top: 0;
+   z-index: 1000;
+}
+
+#logo_div img{
+   height: 40px;
+   width: auto;
+   object-fit: contain;
+}
+
+#header_links a{
+   margin-left: 10px;
+   text-decoration: none;
+   color: #333;
+   font-weight: 500;
+
+   transition: all 0.2 ease;
+}
+
+#header_links a:hover{
+   color: #007BFF;
+}
+
+#search_form_container{
+   /* border: 1px solid red; */
+   display: flex;
+   justify-content: flex-end;
+}
+
+#header_links{
+   /* border: 1px solid yellowgreen; */
+}
+
+#page_top_right_container{
+   /* border: 1px solid; */
+}
+
+/************************************************* SEARCH RESULTS */
+/* Container for each result */
+#search_match_link_container p {
+    margin: 12px 0;
+}
+
+/* Result link */
+#search_match_link_container p a {
+    display: block;
+    padding: 12px 15px;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-left: 4px solid #007BFF;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    transition: all 0.2s ease;
+}
+
+#search_match_link_container p a:hover {
+    background-color: #eef5ff;
+    border-left-color: #0056b3;
+    transform: translateX(3px);
+}
+
+/* MAIN */
+main{
+   /* border: 1px solid; */
+   padding: 40px;
+   max-width: 1100px;
+   margin: auto;
+}
+
+main h1{
+   font-size: 32px;
+   margin-bottom: 20px;
+   color: #222;
+}
+
+/* HOMEPAGE SEARCH FORM */
+#search_form{
+   display: flex;
+   gap: 10px;
+   margin-bottom: 40px;
+}
+
+#search_form input{
+   flex: 1;
+   padding: 6px 12px;
+   border: 1px solid #ccc;
+   font-size: 14px;
+}
+
+#search_form button{
+   padding: 6px 18px;
+   border: none;
+   background-color: #007Bff;
+   color: white;
+   border-radius: 6px;
+   cursor: pointer;
+   font-size: 10px;
+   transition: background 0.2s ease;
+}
+
+#search_form button:hover {
+    background-color: #0056b3;
+}
+
+#pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px;
+    padding: 10px 0;
+}
+
+#pagination a {
+    text-decoration: none;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #4a90e2, #357abd);
+    border-radius: 6px;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+#pagination a:hover {
+    background: linear-gradient(135deg, #357abd, #2c5fa3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+}
+
+.next{
+   display: none;
+}
+
+.back{
+   display: none;
+}
+
+#result_count_container p{
+   display: flex;
+   justify-content: center;
+}
+
+#result_page_links_list{
+   list-style: none;
+   display: flex;
+   justify-content: center;
+   gap: 30px;
+}
+
+.active_page{
+   /* text-decoration: none; */
+   font-size: 1.2em;
+   cursor: pointer;
+   background-color: #000000;
+   color: #fff;
+   padding: 10px;
+}
+/******************************************** HOMEPAGE WEBSITE INFO */
+#website_information_div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+#website_information_div div:first-child{
+   flex: 1;
+}
+
+#website_information_div h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+#website_information_div h3{
+   margin-top: 10px;
+   font-size: 18px;
+   color: #333;
+}
+
+#website_information_div div:last-child{
+   flex: 1;
+   display: flex;
+   justify-content: center;
+}
+
+#website_information_div img{
+   max-width: 100%;
+   height: auto;
+   border-radius: 10px;
+   object-fit: cover;
+}
+
+/************************************ USERS TABLE ON 'MANAGE USERS AREA' PAGE */
+.users_table{
+   width: 100%;
+   border-collapse: collapse;
+   background-color: #ffffff;
+
+   border-radius: 10px;
+   overflow: hidden;
+
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.users_table thead{
+   background-color: #f8f9fa;
+}
+
+.users_table th{
+   text-align: left;
+   padding: 14px 16px;
+   font-size: 14px;
+   color: #333;
+   font-weight: 600;
+
+   border-bottom: 1px solid #e5e5e5;
+}
+
+.users_table td{
+   padding: 14px 16px;
+   font-size: 14px;
+   color: #555;
+
+   border-bottom: 1px solid #f0f0f0;
+}
+
+.users_table tbody tr:hover{
+   background-color: #f9fbff;
+   transition: background 0.2 ease;
+}
+
+.users_table tbody tr:nth-child(even){
+   background-color: #fcfcfc;
+}
+
+.users-table tbody tr:last-child td{
+   border-bottom: none;
+}
+
+/* FOR MEDIA QUERY */
+/* .users_table{
+   display: block;
+   overflow-x: auto; 
+   white-space: nowrap;
+} */
+
+/********************************* CATEGORIES TABLE ON 'MANAGE CATEGORIES' PAGE */
+.categories_table{ 
+   width: 80%;
+   border-collapse: collapse;
+   background-color: #ffffff;
+   margin: auto;
+   border-radius: 10px;
+   overflow: hidden;
+   margin-top: 20px;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.categories_table thead{
+   background-color: #f8f9fa;
+}
+
+.categories_table th{
+   text-align: left;
+   padding: 14px 16px;
+   font-size: 14px;
+   color: #333;
+   font-weight: 600;
+   text-align: center;
+   border-bottom: 1px solid #e5e5e5;
+}
+
+.categories_table td{
+   padding: 14px 16px;
+   font-size: 14px;
+   color: #555;
+   text-align: center;
+   border-bottom: 1px solid #f0f0f0;
+}
+
+.categories_table tbody tr:hover{
+   background-color: #f9fbff;
+   transition: background 0.2 ease;
+}
+
+.categories_table tbody tr:nth-child(even){
+   background-color: #fcfcfc;
+}
+
+.categories_table tbody tr:last-child td{
+   border-bottom: none;
+}
+
+/********************************************** LOGIN PAGE, SIGNIN PAGE - FORMS */
+.login_container, .sign_in_form_container{
+   width: 100%;
+   max-width: 400px;
+}
+
+.login_form, .sign_in_form{
+   background-color: #ffffff;
+   padding: 30px;
+
+   border-radius: 12px;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+   display: flex;
+   flex-direction: column;
+   gap: 15px;
+}
+
+.login_form h2, .sign_form h2{
+   font-size: 24px;
+   color: #444;
+}
+
+.login_form input:focus, .sign_in_form input:focus{
+   outline: none;
+   border-color: #007Bff;
+}
+
+.login_form button, .sign_in_form button{
+   margin-top: 10px;
+
+   padding: 10px;
+   border: none;
+
+   background-color: #007Bff;
+   color: #fff;
+
+   border-radius: 6px;
+   font-size: 15px;
+   font-size: 500;
+
+   cursor: pointer;
+   transition: background 0.2s ease;
+}
+
+.login_form button:hover, .sign_in_form button:hover{
+   background-color: #0056b3;
+}
+
+.login_form button:active, .sign_in_form button:active{
+   transform: scale(0.98);
+}
+
+/************************************************* ALL PLAYERS LIST PAGE */
+aside#players_page_aside{
+   position: fixed;
+   left: 0;
+   top: 68px;
+   width: 220px;
+   height: 100vh;
+   background: #1f2933;
+   padding-top: 30px;
+   box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+   font-family: Arial, Helvetica, sans-serif;
+}
+
+#players_sorting_bar{
+   padding: 0 20px;
+}
+
+#players_sorting_bar p{
+   color: #9aa5b1;
+   font-size: 14px;
+   text-transform: uppercase;
+   letter-spacing: 1px;
+   margin-bottom: 15px;
+}
+
+#players_sorting_bar ul{
+   list-style: none;
+   padding: 0;
+   margin: 0;
+}
+
+#players_sorting_bar li{
+   margin-bottom: 8px;
+}
+
+#players_sorting_bar a{
+   display: block;
+   text-decoration: none;
+   padding: 10px 14px;
+   color: #d9e2ec;
+   border-radius: 6px;
+   font-size: 15px;
+   transition: all 0.2 ease;
+}
+
+#players_sorting_bar a:hover{
+   background: #323f4b;
+}
+
+a.active{
+   background-color: #3b82f6;
+   color: white;
+   font-weight: 600;
+}
+
+.players_list_page_main{
+   margin-left: 240px;
+   padding: 30px;
+}
+
+#player_list{
+   max-width: 900px;
+   margin: auto;
+   padding: 30px;
+
+   display: flex;
+   flex-direction: column;
+   gap: 15px;
+}
+
+.player_row{
+   display: flex;
+   align-items: center;
+   gap: 20px;
+
+   background-color: #ffffff;
+   padding: 12px 16px;
+
+   border-radius: 10px;
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+   transition: all 0.2s ease;
+}
+
+.player_row:hover{
+   transform: translateY(-2px);
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.player_image{
+   width: 100px;
+   height: 100px;
+   flex-shrink: 0;
+
+   border-radius: 8px;
+   overflow: hidden;
+}
+
+.player_image img{
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+.player_row p{
+   margin: 0;
+}
+
+.player_row a{
+   text-decoration: none;
+   color: #222;
+   font-size: 16px;
+   font-weight: 500;
+
+   transition: color 0.2s ease;
+}
+
+.player_row a:hover{
+   color: #007bff;
+}
+
+/***************************************** SPECIFIC PLAYER PAGE */
+#player_profile{
+   max-width: 900px;
+   margin: 40px auto;
+   padding: 20px;
+}
+
+#player_card{
+   display: flex;
+   gap: 30px;
+   align-items: center;
+
+   background: #ffffff;
+   padding: 25px;
+
+   border-radius: 12px;
+   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+#player_profile_image{
+   /* width: 200px; */
+   /* height: 200px; */
+
+   border-radius: 10px;
+   overflow: hidden;
+
+}
+
+#player_profile_image img{
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+#player_info p{
+   font-size: 16px;
+   line-height: 1.6;
+   color: #333;
+   margin: 0;
+}
+
+#edit_player_link, #add_user_link{
+   margin-top: 20px;
+}
+
+#edit_player_link a, #add_user_link a{
+   display: inline-block;
+
+   padding: 10px 18px;
+   background: #007bff;
+   color: white;
+
+   text-decoration: none;
+   border-radius: 6px;
+   font-size: 14px;
+   font-weight: 500;
+
+   transition: background 0.2s ease;
+}
+
+#edit_player_link a:hover, #add_user_link a:hover{
+   background: #0056b3;
+}
+
+
+#go_back_link a{
+   display: inline-block;
+
+   padding: 10px 18px;
+   background: #000000;
+   color: white;
+
+   text-decoration: none;
+   border-radius: 6px;
+   font-size: 14px;
+   font-weight: 500;
+
+   transition: background 0.2s ease;
+}
+
+#go_back_link a:hover{
+   background: #0056b3;
+}
+
+/********************************************** EDIT PLAYER PAGE */
+#delete_player_link a{
+   display: inline-block;
+
+   padding: 10px 18px;
+   background: #8c0707;
+   color: white;
+
+   text-decoration: none;
+   border-radius: 6px;
+   font-size: 14px;
+   font-weight: 500;
+
+   transition: background 0.2s ease;
+}
+
+#delete_player_link a:hover{
+   background: #6a0505;
+}
+
+/****************************************** ADD and EDIT PLAYER FORM */
+.error_field{
+    font-size: 12px;
+    color: #d93025;
+    margin-top: 3px;
+    display: none;
+}
+
+#error_container {
+    margin: 20px 0;
+}
+
+#errors {
+    background-color: #ffe6e6;
+    border: 1px solid #ff4d4d;
+    border-left: 5px solid #cc0000;
+    padding: 15px 20px;
+    border-radius: 6px;
+}
+
+.error_fields {
+    color: #990000;
+    font-size: 14px;
+    margin: 6px 0;
+    font-family: Arial, sans-serif;
+}
+
+.success{
+    color: #034a05;
+    font-size: 18px;
+    margin: 6px 0;
+    font-family: Arial, sans-serif;
+}
+
+#data_form_container, #user_update_form_container, #add_user_form_container, #add_role_form_container{
+   max-width: 700px;
+   margin: 40px auto;
+   padding: 25px;
+}
+
+#data_form_container h1, #user_update_form_container h1, #add_user_form_container h1, #add_role_form_container h1{
+   text-align: center;
+   margin-bottom: 20px;
+   color: #222;
+}
+
+#player_data_form, #user_update_form, #add_user_form, #add_role_form{
+   background: #ffffff;
+   padding: 25px;
+
+   border-radius: 12px;
+   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+fieldset{
+   border: 1px solid #e5e5e5;
+   border-radius: 8px;
+   padding: 20px;
+}
+
+legend{
+   padding: 0 10px;
+   font-weight: 600;
+   color: #333;
+}
+
+#player_data_form ul, #user_update_form ul, #add_user_form ul, #add_role_form ul{
+   list-style: none;
+   padding: 0;
+   margin: 0;
+}
+
+#player_data_form li, #user_update_form li, #add_user_form li, #add_role_form li{
+   display: flex;
+   flex-direction: column;
+   margin-bottom: 16px;
+}
+
+#player_data_form label, #user_update_form label, #add_user_form label, #add_role_form label{
+   font-size: 14px;
+   margin-bottom: 16px;
+}
+
+.add_image_label{
+   width: 145px;
+   height: 40px;
+   border-radius: 6px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   background: #107a02;
+   color: white;
+   cursor: pointer;
+   transition: background 0.2s ease;
+}
+
+#player_data_form input, #player_data_form select, #user_update_form input, #add_user_form input, #add_role_form input{
+   padding: 9px 11px;
+   border: 1px solid #ccc;
+   border-radius: 6px;
+   font-size: 14px;
+   min-width: 100%;
+
+   transition: border 0.2s ease;
+}
+
+#player_data_form input:focus, #user_update_form input:focus, #add_user_form input:focus, #add_role_form input:focus{
+   outline: none;
+   border-color: #007bff;
+}
+
+.add_image_label:hover{
+   background: #0c6401;
+}
+
+#player_data_form input:last-child{
+   /* display: none; */
+}
+
+#remove_image_link a{
+   border: none;
+   padding: 10px 18px;
+   text-decoration: none;
+   background: #f1f1f1;
+   color: rgb(83, 80, 80); 
+   border-radius: 6px;
+   font-size: 14px;
+   font-weight: 500;
+   transition: background 0.2s ease;
+}
+
+#remove_image_link a:hover{
+   background: #e2e2e2;
+}
+
+#player_data_form button, #user_update_form button, #add_user_form button, #add_role_form button{
+    margin-top: 10px;
+}
+
+/************************************** CURRENT IMAGE DISPLAY ON EDIT PLAYER PAGE */
+p.current_image_preview{
+   width: 180px;
+   height: 180px;
+
+   overflow: hidden;
+}
+
+p.current_image_preview img{
+   width: 100%;
+   height: 100%;
+
+   object-fit: contain;
+}
+
+p.new_image_preview{
+   display: none;
+   width: 180px;
+   height: 180px;
+}
+
+p.new_image_preview img{
+   display: none;
+
+   width: 100%;
+   height: 100%;
+
+   object-fit: contain;
+}
+
+#submit{
+   background: #007bff;
+   color: white;
+   border: none;
+   padding: 10px 18px;
+
+   border-radius: 6px;
+   cursor: pointer;
+   font-size: 14px;
+
+   margin-right: 10px;
+
+   transition: background 0.2s ease;
+}
+
+#submit:hover{
+   background: #0056b3;
+}
+
+#reset{
+   background: #f1f1f1;
+   border: none;
+   padding: 10px 18px;
+
+   border-radius: 6px;
+   cursor: pointer;
+   font-size: 14px;
+
+   transition: background 0.2s ease;
+}
+
+#reset:hover{
+   background: #e2e2e2;
+}
