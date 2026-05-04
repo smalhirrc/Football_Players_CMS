@@ -10,375 +10,132 @@ if (
     exit();
 }
 
-
-
-
 require("mutual_content.php");
 require "connect.php";
 
-
-
-
-// SELECT FOR DROPDOWN OPTIONS AND VALUES
-$player_categories_table_select = "SELECT category_id, category_name FROM Player_Categories";
-
-$statement_player_categories_table_select = $db->prepare($player_categories_table_select);
-
-$statement_player_categories_table_select->execute();
-
-$category_rows = $statement_player_categories_table_select->fetchAll(PDO::FETCH_ASSOC);
-
-
-
-
-function sanitize_string($key)
-{
-    $input_value = isset($_POST[$key]) ? $_POST[$key] : "";
-
-    $sanitized_input = filter_var(trim($input_value), FILTER_SANITIZE_SPECIAL_CHARS);
-
-    return $sanitized_input;
-}
-
-//SANITIZE NUMBERS
-function sanitize_number($key)
-{
-    $input_value = isset($_POST[$key]) ? $_POST[$key] : "";
-
-    $sanitized_number = filter_var($input_value, FILTER_SANITIZE_NUMBER_INT);
-
-    return $sanitized_number;
-} 
-
-// SANITIZE FLOAT
-function sanitize_float($key)
-{
-    $input_value = isset($_POST[$key]) ? $_POST[$key] : "";
-
-    $sanitized_float = filter_var($input_value, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
-
-    return $sanitized_float;
-}
-
-
-
-
 // VALIDATE SANITIZED INPUTS
 // PLAYER NAME
-$sanitized_player_name = sanitize_string('player_name');
+$player_name_input = !empty(trim($_POST['player_name'])) ? $_POST['player_name'] : "";
 
-function validate_player_name($input)
-{
-    if ( !empty(trim($input)) && preg_match('/^[a-zA-Z\s]+$/', $input) ) {
-        return $input;
-    }
-    else {
-        return false;
-    }
-}
+$sanitized_player_name_input = filter_var($player_name_input, FILTER_SANITIZE_SPECIAL_CHARS);
 
-$validated_player_name = validate_player_name($sanitized_player_name);
+$validated_player_name_input = filter_var($sanitized_player_name_input, FILTER_VALIDATE_REGEXP, ["options" => ["regexp" => "/^[a-zA-Z ]+$/"]]);
 
 // PLAYER_AGE
-$sanitized_player_age = sanitize_number('player_age');
+$player_age_input = !empty(trim($_POST['player_age'])) ? $_POST['player_age'] : "";
 
-function validate_player_age($input)
-{
-    if ( trim($input) !== "" ) {
-        return filter_var(
-            $input, 
-            FILTER_VALIDATE_INT, 
-            array(
-                "options" => array(
-                    "min_range" => 1, 
-                    "max_range" => 100
-                )
-            )
-        );
-    }
-    return false;
-}
+$sanitized_player_age_input = filter_var($player_age_input, FILTER_SANITIZE_NUMBER_INT);
 
-$validated_player_age = validate_player_age($sanitized_player_age);
+$validated_player_age_input = filter_var($sanitized_player_age_input, FILTER_VALIDATE_INT);
 
 // PLAYER HEIGHT
-$sanitized_player_height = sanitize_float('player_height');
+$player_height_input = !empty(trim($_POST['player_height'])) ? $_POST['player_height'] : "";
 
-function validate_player_height($input)
-{
-    if ( trim($input) !== "" ) {
-        return filter_var(
-            $input, 
-            FILTER_VALIDATE_FLOAT, 
-            array(
-                "options" => array(
-                    "min_range" => 100.0, 
-                    "max_range" => 250.0
-                )
-            )
-        );
-    }
-    return false;
-}
+$sanitized_player_height_input = filter_var($player_height_input, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
 
-$validated_player_height = validate_player_height($sanitized_player_height);
+$validated_player_height_input = filter_var($sanitized_player_height_input, FILTER_VALIDATE_FLOAT);
 
 // PLAYER WEIGHT
-$sanitized_player_weight = sanitize_float('player_weight');
+$player_weight_input = !empty(trim($_POST['player_weight'])) ? $_POST['player_weight'] : "";
 
-function validate_player_weight($input)
-{
-    if ( trim($input) !== "" ) {
-        $validated_input = filter_var(
-            $input, 
-            FILTER_VALIDATE_FLOAT, 
-            array(
-                "options" => array(
-                    "min_range" => 40.0, 
-                    "max_range" => 170.0
-                )
-            )
-        );
+$sanitized_player_weight_input = filter_var($player_weight_input, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
 
-        if ( $validated_input !== false ) {
-            return round($validated_input, 2);
-        }
-    }
-
-    return false;
-}
-
-$validated_player_weight = validate_player_weight($sanitized_player_weight);
+$validated_player_weight_input = filter_var($sanitized_player_weight_input, FILTER_VALIDATE_FLOAT);
 
 // PLAYER PROFILE_DESCRIPTION
-$sanitized_player_profile_description = sanitize_string('player_profile_description');
+$player_profile_description_input = !empty(trim($_POST['player_profile_description'])) ? $_POST['player_profile_description'] : "";
 
-function validate_player_profile_description($input)
-{
-    if ( !empty(trim($input)) && preg_match('/^[a-zA-Z0-9 !@%*()+=?.,-]+$/', trim($input)) ) {
-                                            // '/^[a-zA-Z0-9 !@%*()+=?.,&"\'-]+$/'
-        return $input;
-    }
-    else {
-        return false;
-    }
-}
+$sanitized_player_profile_description_input = filter_var($player_profile_description_input, FILTER_SANITIZE_SPECIAL_CHARS);
 
-$validated_player_profile_description = validate_player_profile_description($sanitized_player_profile_description);
+$validated_player_profile_description_input = filter_var($sanitized_player_profile_description, FILTER_VALIDATE_REGEXP, ["options" => ["regexp" => "/^[a-zA-Z ]+$/"]]);
 
 // PLAYER ROLE
-function validate_player_role()
-{
-    if ( isset($_POST['player_role']) && $_POST['player_role'] === "" ){
-        return false;
-    }
-    return filter_input(INPUT_POST, 'player_role', FILTER_VALIDATE_INT);
-}
+$player_role_input = !empty(trim($_POST['player_role'])) ? $_POST['player_role'] : "";
 
-$validated_player_role = validate_player_role();
+$sanitized_player_role_input = filter_var($player_role_input, FILTER_SANITIZE_SPECIAL_CHARS);
+
+$validated_player_role_input = filter_var($sanitized_player_role_input, FILTER_VALIDATE_REGEXP, ["options" => ["regexp" => '/^[a-zA-Z ]+$/']]);
 
 // PLAYER IMAGE FILE UPLOAD CHECKING
-function file_upload_path($original_filename, $upload_subfolder_name = 'images')
-{
-    $current_folder = dirname(__FILE__);
+$file_saving_path = __DIR__ . DIRECTORY_SEPARATOR . "images" . DIRECTORY_SEPARATOR . $_FILES['player_image']['name'];
 
-    $path_segments = [$current_folder, $upload_subfolder_name, basename($original_filename)];
+if(!empty($_FILES['player_image']['name'])){
+    //see if file is an image
+    $file_mime_type = getimagesize($_FILES['player_image']['tmp_name'])['mime'];
+    $file_extension = pathinfo($file_saving_path, PATHINFO_EXTENSION);
 
-    return join(DIRECTORY_SEPARATOR, $path_segments);
-}
+    $allowed_mime_type = ['image/jpeg'];
+    $allowed_extension = ['jpeg', 'jpg'];
 
-function file_is_an_image($temporary_path, $new_path)
-{
-    $image_mime_type = getimagesize($temporary_path)['mime'];
-    $image_extension = pathinfo($new_path, PATHINFO_EXTENSION);
+    if ( in_array($file_mime_type, $allowed_mime_type) &&
+        in_array($file_extension, $allowed_extension)
+    ) {
+        
+        if(move_uploaded_file($_FILES['player_image']['tmp_name'], $file_saving_path)){
+            $image_uploaded_message = "Image uploaded successfully";
+        }
 
-    $allowed_mime_types = ['image/jpeg', 'image/png'];
-    $allowed_extensions = ['jpeg', 'jpg', 'png'];
-
-    $mime_type_is_valid = in_array($image_mime_type, $allowed_mime_types);
-    $file_extension_is_valid = in_array($image_extension, $allowed_extensions);
-
-    return $mime_type_is_valid && $file_extension_is_valid;
-}
-
-if ( isset($_FILES['player_image']) && 
-     $_FILES['player_image']['error'] === 0
-) {
-    $image_filename = $_FILES['player_image']['name'];
-
-    $new_image_path = file_upload_path($image_filename);
-
-    $temporary_image_path = $_FILES['player_image']['tmp_name'];
-
-    if ( file_is_an_image($temporary_image_path, $new_image_path) ) {
-        $image_name = $_FILES['player_image']['name'];
-        $image_mime_type = getimagesize($temporary_image_path)['mime'];
-
-        move_uploaded_file($temporary_image_path, $new_image_path);
-
-        $image_type = pathinfo($new_image_path, PATHINFO_EXTENSION);
-        $function_name = "imagecreatefrom" . $image_type;
-
-// THUMBNAIL   
-        $src_image = $function_name($new_image_path);
-        $src_width = imagesx($src_image);
-        $src_height = imagesy($src_image);        
-        $src_x = 0;
-        $src_y = 0;
-        $dst_x = 0;
-        $dst_y = 0;
-        $dst_width = 60;
-        $dst_height = 60;
-        $dst_image = imagecreatetruecolor($dst_width, $dst_height);
+        // THUMBNAIL 
 
 
-        imagecopyresampled($dst_image, $src_image, $dst_x, $dst_y, $src_x, $src_y, $dst_width, $dst_height, $src_width, $src_height);
-    
-        $thumbnail = dirname(__FILE__) . DIRECTORY_SEPARATOR . "images" . DIRECTORY_SEPARATOR . pathinfo($image_name, PATHINFO_FILENAME) . "_thumbnail." . pathinfo($image_name, PATHINFO_EXTENSION);
+        // MEDIUM
 
-        $image_thumbnail_name = pathinfo($image_name, PATHINFO_FILENAME) . "_thumbnail." . pathinfo($image_name, PATHINFO_EXTENSION);
-
-        imagejpeg($dst_image, $thumbnail);
-
-        imagedestroy($src_image);
-        imagedestroy($dst_image);
-
-
-// MEDIUM
-        $medium_src_image = $function_name($new_image_path);
-        $medium_src_width = imagesx($src_image);
-        $medium_src_height = imagesy($src_image);        
-        $medium_src_x = 0;
-        $medium_src_y = 0;
-        $medium_dst_x = 0;
-        $medium_dst_y = 0;
-        $medium_dst_width = 180;
-        $medium_dst_height = 180;
-        $medium_dst_image = imagecreatetruecolor($medium_dst_width, $medium_dst_height);
-
-
-        imagecopyresampled($medium_dst_image, $medium_src_image, $medium_dst_x, $medium_dst_y, $medium_src_x, $medium_src_y, $medium_dst_width, $medium_dst_height, $medium_src_width, $medium_src_height);
-    
-        $medium_path = dirname(__FILE__) . DIRECTORY_SEPARATOR . "images" . DIRECTORY_SEPARATOR . pathinfo($image_name, PATHINFO_FILENAME) . "_medium." . pathinfo($image_name, PATHINFO_EXTENSION);
-
-        $medium = pathinfo($image_name, PATHINFO_FILENAME) . "_medium." . pathinfo($image_name, PATHINFO_EXTENSION);
-
-        imagejpeg($medium_dst_image, $medium_path);
-
-        imagedestroy($medium_src_image);
-        imagedestroy($medium_dst_image);
+        else{
+            $image_upload_error_message = "Error while uploading image";
+        }
     }
-    else {
-        $image_name = false;
+    else{
+        $invalid_image_message = "Image type invalid (choose only 'jpeg or jpg' file format)";
     }
 }
-else {
-    $image_name = "not_set";
-}
+$checks = [$validated_player_name_input, 
+    $validated_player_age_input, 
+    $validated_player_weight_input, 
+    $validated_player_height_input, 
+    $validated_player_profile_description_input];
 
-
-
-
-// $category_id = $_POST['player_role'] ? $_POST['player_role'] : null;
-
+if($_SERVER['REQUEST_METHOD'] === 'POST' && !in_array(false, $checks)){   
 // QUERY, PREPARE - TO INSERT PLAYER
-$players_query = "INSERT INTO Players (player_name, player_age, player_height, player_weight, player_profile_description, image_name, image_thumbnail, image_medium, category_id) 
-    VALUES (:player_name, :player_age, :player_height, :player_weight, :player_profile_description, :image_name, :image_thumbnail, :image_medium, :category_id)";
 
-$statement_player_query = $db->prepare($players_query);
-
-$checks = [validate_player_name($sanitized_player_name), 
-    validate_player_age($sanitized_player_age), 
-    validate_player_height($sanitized_player_height), 
-    validate_player_weight($sanitized_player_weight), 
-    validate_player_profile_description($sanitized_player_profile_description),
-    validate_player_role(),
-    $image_name
-];
-
-
-if (!in_array(false, $checks) && (isset($image_name) && $image_name !== false) ) {
-    try {
-        $db->beginTransaction();
-
-        // BIND - TO INSERT PLAYER
-        $statement_player_query->bindValue(':player_name', $validated_player_name);
-        $statement_player_query->bindValue(':player_age', $validated_player_age);
-        $statement_player_query->bindValue(':player_height', $validated_player_height);
-        $statement_player_query->bindValue(':player_weight', $validated_player_weight);
-        $statement_player_query->bindValue(':player_profile_description', $validated_player_profile_description);
-
-        // IMAGE
-        if ( isset($image_name) && 
-            $image_name !== false
-        ) {
-            $statement_player_query->bindValue(":image_name", $image_name);
-            $statement_player_query->bindValue(":image_thumbnail", $image_thumbnail_name);
-            $statement_player_query->bindValue(":image_medium", $medium);
-        }
-        // else if ( isset($image_name) && 
-        //         $image_name === false
-        // ) {
-        //     header("Location: success.php?status=image_invalid");
-        //     exit();
-        // }
-        else {
-            $statement_player_query->bindValue(":image_name", null);
-            $statement_player_query->bindValue(":image_thumbnail", null);
-            $statement_player_query->bindValue(":image_medium", null);
-        }
-
-        $statement_player_query->bindValue(":category_id", $validated_player_role);
-
-        // EXECUTE - TO INSERT PLAYER
-        $statement_player_query->execute();
-
-        $db->commit();
-
-        echo "Successfully saved Player!";
-
-        header("Location: success.php?status=added");
-        exit();
-    }
-    catch ( PDOException $e ) {
-        if ( $db->inTransaction() ) {
-            $db->rollBack();
-        }
-        echo "Error: " . $e->getMessage();
-    }
 }
-else {
-$player_name_error_message = validate_player_name($sanitized_player_name) === false ? "Player Name is invalid" : ""; 
+else if($_SERVER['REQUEST_METHOD'] === 'POST' && in_array(false, $checks)){
+    $player_name_input_error = $validated_player_name_input === false ? "* Valid player name is required" : "";
 
-$player_age_error_message = validate_player_age($sanitized_player_age) === false ? "Player Age is invalid. Please enter between 1 - 100" : "";
+    $player_age_input_error = $validated_player_age_input === false ? "* Valid player age is required" : "";
 
-$player_height_error_message = validate_player_height($sanitized_player_height) === false ? "Player Height is invalid. Please enter between 100.0 - 250.0" : "";
+    $player_height_input_error = $validated_player_height_input === false ? "* Valid player height is required" : "";
 
-$player_weight_error_message = validate_player_weight($sanitized_player_weight) === false ? "Player Weight is invalid. Please enter between 40.0 - 170.0" : "";
+    $player_weight_input_error = $validated_player_weight_input === false ? "* Valid player weight is required" : "";
 
-$player_profile_description_error_message = validate_player_profile_description($sanitized_player_profile_description) === false ? "Player Profile Description is invalid" : "";
+    $player_profile_description_input_error = $validated_player_profile_description_input === false ? "* Valid player profile description is required" : "";
 
-$player_role_error_message = validate_player_role() === false ? "Please select player role" : "";
+    $player_role_input_error = $validated_player_role_input === false ? "* Please select player role" : "";
+}
 
-$image_error_message = $image_name === false ? "Please select valid image" : "" ;
-
-$error_checks = [$player_name_error_message, 
-    $player_age_error_message, 
-    $player_height_error_message, 
-    $player_weight_error_message, 
-    $player_profile_description_error_message,
-    $player_role_error_message,
-    $image_error_message
+$error_checks = [$player_name_input_error, 
+    $player_age_input_error,
+    $player_height_input_error,
+    $player_weight_input_error,
+    $player_profile_description_input_error,
+    $player_role_input_error
 ];
 
 $errors = [];
 
 foreach($error_checks as $check){
-    if($check !== ""){
+    if(trim($check) !== ""){
         $errors[] = $check;
     }
 }
-}
+
+// SELECT FOR DROPDOWN OPTIONS AND VALUES
+$player_categories_select_query = "SELECT category_name FROM Player_Categories";
+
+$statement_player_categories_select_query = $db->prepare($player_categories_select_query);
+
+$statement_player_categories_select_query->execute();
+
+$player_category_rows = $statement_player_categories_select_query->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 <!DOCTYPE html>
@@ -387,25 +144,17 @@ foreach($error_checks as $check){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Player</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="add_data_styles.css">
 </head>
 <body>
 
-
-
-
-    <?php if (count($errors) !== 0 && $_SERVER['REQUEST_METHOD'] === 'POST'): ?>
-    <div id="error_container">
-        <div id="errors">
-            <?php foreach($errors as $error_messages): ?>
-                <p class="error_fields">* <?=$error_messages?></p>
+    <?php if(count($errors) !== 0): ?>
+        <div id="php_errors_container">
+            <?php foreach($errors as $error): ?>
+                <p class="php_errors"><?=$error?></p>
             <?php endforeach ?>
         </div>
-    </div>
     <?php endif ?>
-
-
-
 
     <div id="data_form_container">
         <h1>Add Player</h1>
@@ -415,35 +164,43 @@ foreach($error_checks as $check){
                 <ul>
                     <li>
                         <label for="player_name">Player Name: </label>
-                        <input type="text" id="player_name" name="player_name" value="<?=htmlspecialchars($_POST['player_name'])?>"/>
+                        <input type="text" id="player_name" name="player_name" value=""/>
                         <span id="player_name_error" class="error_field">* Player name is required.</span>
+                        <span id="player_name_invalid_error" class="error_field">* Player name is invalid</span>
                     </li>
                     <li>
                         <label for="player_age">Player Age: </label>
-                        <input type="number" id="player_age" name="player_age" min="1" max="100" value="<?=htmlspecialchars($_POST['player_age'])?>"/>
-                        <span id="player_age_error" class="error_field">* Valid player age is required.</span>
+                        <input type="number" id="player_age" name="player_age" min="1" max="100" value=""/>
+                        <span id="player_age_error" class="error_field">* Player age is required.</span>
+                        <span id="player_age_invalid_error" class="error_field">* Player age is invalid</span>
+                        <span id="player_age_range_error" class="error_field">* Please enter player age between ( 5 - 100 )years</span>
                     </li>
                     <li>
                         <label for="player_height">Player Height (cm): </label>
-                        <input type="number" id="player_height" name="player_height" step="any" min="100" max="250" value="<?=htmlspecialchars($_POST['player_height'])?>"/>
+                        <input type="number" id="player_height" name="player_height" step="any" min="100" max="250" value=""/>
                         <span id="player_height_error" class="error_field">* Player height is required.</span>
+                        <span id="player_height_invalid_error" class="error_field">* Player height is invalid</span>
+                        <span id="player_height_range_error" class="error_field">* Please enter player height range between (50 - 250)centimetres</span>
                     </li>
                     <li>
                         <label for="player_weight">Player Weight (kg): </label>
-                        <input type="number" id="player_weight" name="player_weight" step="any" min="40" max="170" value="<?=htmlspecialchars($_POST['player_weight'])?>"/>
+                        <input type="number" id="player_weight" name="player_weight" step="any" min="40" max="170" value=""/>
                         <span id="player_weight_error" class="error_field">* Player weight is required.</span>
+                        <span id="player_weight_invalid_error" class="error_field">* Player weight is invalid</span>
+                        <span id="player_weight_range_error" class="error_field">* Please enter player weight between ( 1 - 250 )kg</span>
                     </li>
                     <li>
                         <label for="player_profile_description">Player Description: </label>
-                        <input id="player_profile_description" name="player_profile_description" value="<?=htmlspecialchars($_POST['player_profile_description'])?>"/>
+                        <input type="text" id="player_profile_description" name="player_profile_description" value=""/>
                         <span id="player_profile_description_error" class="error_field">* Player's profile description is required.</span>
+                        <span id="player_profile_description_invalid_error" class="error_field">* Player's profile description is invalid</span>
                     </li>
                     <li>
                         <label for="player_role">Player Role: </label>
                         <select id="player_role" name="player_role">
                             <option value=""></option>
-                            <?php foreach($category_rows as $category): ?>
-                                <option value="<?=$category['category_id']?>"><?=$category['category_name']?></option>
+                            <?php foreach($player_category_rows as $category): ?>
+                                <option value="<?=$category['category_name']?>"><?=$category['category_name']?></option>
                             <?php endforeach ?>
                         </select>
                         <span id="player_role_error" class="error_field">* Please select player role</span>
@@ -451,20 +208,23 @@ foreach($error_checks as $check){
                     </li>
                     <li>
                         <p id="upload_instruction">Upload Player Image (optional):</p>
-                        <p class="new_image_preview">
+                        <p id="new_image_preview">
                             <img src="#" alt="image">
                         </p>
                     </li>
-                    <li>
+                    <li id="add_image_input">
                         <label for="player_image" class="add_image_label">Choose image</label>
-                        <input type="file" name="player_image" id="player_image" onchange="hide_instruction(this)">
+                        <button type="button" id="remove_image" onclick="remove_image_function()">Remove Image</button>
+                        <input type="file" name="player_image" id="player_image" onchange="preview(this)">
                     </li>
                 </ul>
             </fieldset>
-            <button type="submit" id="submit" name="submit">Submit</button>
+            <button type="submit" id="submit" name="submit">Add Player</button>
             <button type="reset" id="reset" name="reset">Reset</button>
         </form>
     </div>
-    <script src="data_form_validate.js"></script>
+
+    <script src="add_data.js"></script>
+
 </body>
 </html>

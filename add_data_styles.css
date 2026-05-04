@@ -1,0 +1,155 @@
+/* FORM CONTAINER */
+#data_form_container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 40px 0px;
+}
+
+#data_form_container h1{
+    margin: 20px 0px;
+}
+
+/* FORM */
+#player_data_form{
+    border: none;
+    box-shadow: 1px 1px 5px #d9d9d9;
+    padding: 20px;
+    border-radius: 6px;
+    width: 50vw;
+}
+
+/* FORM FIELDSET */
+#player_data_form fieldset{
+    border: 1px solid #c4c4c4;
+    border-radius: 6px;
+
+    padding: 20px;
+}
+
+/* FORM LEGEND */
+#player_data_form legend{
+    font-weight: bolder;
+    padding: 0px 10px;
+}
+
+/* FORM INPUT LIST */
+#player_data_form ul li{
+    list-style: none;
+    margin: 10px;
+}
+
+/* FORM INPUTS */
+#player_data_form input, #player_data_form select{
+    display: block;
+    width: 100%;
+
+    padding: 6px;
+    font-size: 14px;
+
+    border-radius: 6px;
+    border: 1px solid #c4c4c4;
+}
+
+#player_data_form input:focus{
+    outline: none;
+    border-color: rgb(0, 110, 255);
+}
+
+#add_image_input{ /* IMAGE INPUT CONTAINER (li tag) */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+input#player_image{ /* IMAGE INPUT ITSELF */
+    display: none;
+}
+
+/* FORM LABELS */
+#player_data_form label{
+    display: block;
+    width: 100%;
+
+    font-size: 14px;
+    margin: 12px 0px;
+}
+
+label.add_image_label{
+    border: 1px solid green;
+    background: rgb(0, 151, 0);
+    color: #fff;
+    max-width: 120px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+label.add_image_label:hover{
+    background: rgb(0, 121, 0);
+    cursor: pointer;
+}
+
+/* FORM - SUBMIT, RESET, REMOVE IMAGE - BUTTONS */
+#player_data_form #submit{
+    padding: 10px 18px;
+    margin: 10px;
+    font-size: 14px;
+
+    background-color: rgb(20, 126, 255);
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+
+    cursor: pointer;
+}
+
+#player_data_form #submit:hover{
+    background-color: rgb(0, 96, 255);
+}
+
+#player_data_form #reset{
+    padding: 8px 16px;
+    margin: 10px 0px;
+    font-size: 14px;
+
+    background-color: rgb(231, 231, 231);
+    color: #000;
+    border-radius: 6px;
+    border: none;
+
+    cursor: pointer;
+}
+
+#player_data_form #reset:hover{
+    background-color: rgb(211, 211, 211);
+}
+
+#remove_image{
+    border: none;
+    cursor: pointer;
+    height: 40px;
+    padding: 10px;
+
+    transition: all 0.1s ease;
+}
+
+/* ERROR MESSAGES */
+.error_field{
+    display: none;
+    color: red;
+    font-size: 12px;
+}
+
+#php_errors_container{
+    border-left: 5px solid rgb(222, 0, 0);
+    border-radius: 6px;
+    padding: 20px;
+    background-color: rgb(255, 222, 222);
+}
+
+.php_errors{
+    color: red;
+    font-size: 14px;
+    padding-bottom: 5px;
+}

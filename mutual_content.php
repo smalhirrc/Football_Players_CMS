@@ -26,8 +26,7 @@ $category_rows = $statement_player_categories_table_select->fetchAll(PDO::FETCH_
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="styles.css">
-    <title></title>
+    <link rel="stylesheet" href="mutual_content_styles.css">
 </head>
 <body>
     <header id="header">
@@ -77,10 +76,10 @@ $category_rows = $statement_player_categories_table_select->fetchAll(PDO::FETCH_
 <main>
     <div id="search_form_container">
         <form id="search_form" action="search_result.php" method="get">
-            <input type="text" id="page_top_search_input" name="page_top_search_input" value="<?=$get_value?>">
+            <input type="text" id="page_top_search_input" name="page_top_search_input" class="search_form_input" value="<?=$get_value?>">
             <button type="submit">Search</button>
             <label for="search_by_category">By category: </label>
-            <select id="search_by_category" name="select_input">
+            <select id="search_by_category" name="select_input" class="search_form_input">
                 <option value="">All</option>
                 <?php foreach($category_rows as $category): ?>
                     <option value="<?=$category['category_id']?>" <?= (isset($_GET['select_input']) && $_GET['select_input'] == $category['category_id']) ? "selected" : ""; ?>><?=$category['category_name']?></option>
